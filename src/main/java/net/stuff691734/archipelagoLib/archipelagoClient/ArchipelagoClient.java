@@ -86,7 +86,7 @@ public class ArchipelagoClient extends Client {
 
         // handled, remove so they aren't given again
         this.state.getPendingChecks().clear();
-        this.state.setDirty();
+        this.state.set_Dirty();
     }
 
     @ArchipelagoEventListener
@@ -155,7 +155,7 @@ public class ArchipelagoClient extends Client {
         if (index != null) {
             this.state.updateLastCheck(index);
         }
-        this.state.setDirty();
+        this.state.set_Dirty();
     }
 
     /**
@@ -187,7 +187,7 @@ public class ArchipelagoClient extends Client {
             }
         } else {
             this.state.addPendingCheck(checkName);
-            this.state.setDirty();
+            this.state.set_Dirty();
         }
     }
 

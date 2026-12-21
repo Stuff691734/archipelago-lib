@@ -9,7 +9,7 @@ public interface ServerStorageInterface extends StorageInterface {
     /**
      * Saves changes to permanent storage, should be called after any write operation.
      */
-    void setDirty();
+    void set_Dirty();
 
     /**
      * Returns a list of all checks that are waiting to be sent to the archipelago server.

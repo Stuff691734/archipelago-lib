@@ -111,7 +111,7 @@ public class ArchipelagoClient extends Client {
                     this.state.addCheck(checkType.addPrefix(advancementName));
                     AdvancementInterface advancement = this.server.getAdvancement(advancementName);
                     this.server.sendCheckPacket(checkType.addPrefix(advancementName));
-                    advancement.updateVisibility();
+                    server.execute(advancement::updateVisibility);
 
                     SlotData slotData = this.server.getSlotData();
 
@@ -128,7 +128,7 @@ public class ArchipelagoClient extends Client {
                     this.state.addCheck(checkType.addPrefix(questName));
                     this.server.sendCheckPacket(checkType.addPrefix(questName));
 
-                    this.server.getFTBQuest(questName).ifPresent(FTBQuestsInterface::updateVisibility);
+                    this.server.getFTBQuest(questName).ifPresent((quest) -> server.execute(quest::updateVisibility));
                 }
                 break;
             case BETTER_QUESTING:
@@ -137,7 +137,7 @@ public class ArchipelagoClient extends Client {
                     this.state.addCheck(checkType.addPrefix(betterQuestingQuestName));
                     this.server.sendCheckPacket(checkType.addPrefix(betterQuestingQuestName));
 
-                    this.server.getBetterQuestingQuest(betterQuestingQuestName).ifPresent(BetterQuestingInterface::updateVisibility);
+                    this.server.getBetterQuestingQuest(betterQuestingQuestName).ifPresent((quest) -> server.execute(quest::updateVisibility));
                 }
                 break;
             case ITEM:
